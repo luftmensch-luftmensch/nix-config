@@ -136,16 +136,11 @@
 
 (require 'init-lsp)
 
-;; (require 'init-snippets)
-
 (require 'init-extra-modes)
-
-;; (require 'init-mail)
 
 (require 'init-shell)
 
 (require 'init-telega)
 
-(require 'init-games)
 
 ;;; init.el ends here

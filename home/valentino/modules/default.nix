@@ -21,6 +21,7 @@
     "credentials/proton"        = import ./credentials/proton.nix;
     "credentials/sops"          = import ./credentials/sops.nix;
 
+    "dev/ai"                    = import ./dev/ai.nix;
     "dev/android"               = import ./dev/android.nix;
     "dev/cc"                    = import ./dev/cc.nix;
     "dev/generics"              = import ./dev/generics.nix;

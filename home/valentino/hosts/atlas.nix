@@ -26,9 +26,8 @@
     };
 
     dev = {
+      ai.enable = true;
       android.enable = true;
-      cc.enable = true;
-      java.enable = true;
       nix.enable = true;
       python.enable = true;
     };

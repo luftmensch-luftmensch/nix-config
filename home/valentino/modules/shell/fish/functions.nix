@@ -26,13 +26,6 @@ in
     echo -n "$white╰─$yellow λ $normal"
   '';
 
-  fish_right_prompt.body = ''
-    if test $CMD_DURATION
-      echo "$CMD_DURATION 1000" | awk '{printf "%.3fs", $1 / $2}'
-    end
-    echo " "
-  '';
-
   # sudo dd bs=4M if=<input> of=<output> conv=fdatasync status=progress
   # Check with cmp (If you get an EOF message then the files are identical, otherwise cmp will tell you at which byte they differ.)
   burn-iso.body = ''

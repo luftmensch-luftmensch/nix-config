@@ -6,26 +6,26 @@
 
 ;;; Code:
 
-(setup (:pkg cmake-mode)
-  (:match-file "CMakeLists.txt" "*.cmake"))
-
 (setup (:pkg nix-ts-mode)
   (:match-file "*.nix"))
 
-(setup (:pkg go-mode)
-  (:match-file "*.go"))
+;; (setup (:pkg cmake-mode)
+;;   (:match-file "CMakeLists.txt" "*.cmake"))
 
-(setup (:pkg markdown-mode)
-  (:match-file "*.md" "*.markdown" "*.mdown"))
+;; (setup (:pkg markdown-mode)
+;;   (:match-file "*.md" "*.markdown" "*.mdown"))
 
-(setup (:pkg yaml-mode)
-  (:match-file "*.yml" "*.yaml"))
+;; (setup (:pkg yaml-mode)
+;;   (:match-file "*.yml" "*.yaml"))
 
-(setup (:pkg json-mode)
-  (:match-file "*.json"))
+;; (setup (:pkg go-mode)
+;;   (:match-file "*.go"))
 
-(setup (:pkg dockerfile-mode)
-  (:match-file "Dockerfile" "Dockerfile.*" "*.dockerfile"))
+;; (setup (:pkg json-mode)
+;;   (:match-file "*.json"))
+
+;; (setup (:pkg dockerfile-mode)
+;;   (:match-file "Dockerfile" "Dockerfile.*" "*.dockerfile"))
 
 ;; Organize and send HTTP requests from Emacs with verb
 ;; (setup (:pkg verb))
