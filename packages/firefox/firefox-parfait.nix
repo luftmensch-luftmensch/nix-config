@@ -6,7 +6,7 @@
 }:
 let
   pname = "firefox-parfait";
-  version = "1.3";
+  version = "1.5";
 in
 stdenvNoCC.mkDerivation {
   inherit pname version;
@@ -15,7 +15,7 @@ stdenvNoCC.mkDerivation {
     owner = "reizumii";
     repo = "parfait";
     rev = "v${version}";
-    hash = "sha256-hd5u6ogZAzk5K1QZs/+wIzbBF6Ovpii/PW0+f/FhPIs=";
+    hash = "sha256-R3GI980xXlgZ8go8ph8hdW6NPLmGUxnXagzLSmBwNCM=";
   };
 
   dontConfigure = true;

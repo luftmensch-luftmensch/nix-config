@@ -565,8 +565,6 @@ in
 
           "parfait.urlbar.center-url" = false;
 
-          "parfait.tabs.groups.fx-colors-on-folders" = false;
-
           "parfait.new-tab.logo" = "firefox";
           "parfait.new-tab.background.pattern" = false;
         };

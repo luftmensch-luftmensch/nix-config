@@ -36,7 +36,6 @@ in
   config = mkIf cfg.enable {
     boot.initrd.luks.devices."nix-enc" = {
       device = "/dev/disk/by-label/nix-enc";
-      preLVM = true;
       allowDiscards = true;
       keyFileSize = 4096;
       keyFile = "${cfg.keyFile}";

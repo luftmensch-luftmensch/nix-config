@@ -82,7 +82,6 @@ in
               "gedit"
               "hyprland"
               "hyprlock"
-              "hyprpanel"
               "vencord"
             ]
             (_: {

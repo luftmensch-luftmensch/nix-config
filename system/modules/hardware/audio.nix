@@ -19,11 +19,9 @@ in
       enable = true;
       alsa.enable = true;
       alsa.support32Bit = true;
-      jack.enable = true;
+      # jack.enable = true; # `services.pipewire.jack.enable` is deprecated, because it introduces global impurity via `LD_LIBRARY_PATH`. Use the `pw-jack` wrapper from `pipewire.jack` where necessary instead.
       pulse.enable = true;
       # lowLatency.enable = true;
     };
-
   };
-
 }

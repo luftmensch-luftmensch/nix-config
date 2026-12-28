@@ -12,7 +12,6 @@ in
 
   config = mkIf cfg.quietboot.enable {
     boot = {
-      initrd.verbose = false;
       consoleLogLevel = 0;
 
       # Silent boot. (Taken from -> https://wiki.archlinux.org/title/Silent_boot)
