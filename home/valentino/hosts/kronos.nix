@@ -29,10 +29,9 @@
     };
 
     dev = {
+      ai.enable = true;
       android.enable = true;
       cc.enable = true;
-      java.enable = true;
-      js.enable = true;
       nix.enable = true;
       python.enable = true;
       tex.enable = true;

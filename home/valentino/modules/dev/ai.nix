@@ -24,6 +24,7 @@ in
         permissions = {
           defaultMode = "default";
           disableBypassPermissionsMode = "disable";
+          disableAutoMode = "disable";
 
           allow = [ ];
 
@@ -34,49 +35,53 @@ in
             "NotebookEdit"
             "WebFetch"
             "WebSearch"
-            "Read"
-            "Glob"
-            "Grep"
-            # Strumenti dei server MCP dichiarati in mcpServers
-            "mcp__nixos"
+            # Home Manager ships mcpServers in a generated plugin named "hm",
+            # hence the prefix (a plain "mcp__nixos" never matches)
+            "mcp__plugin_hm_nixos__*"
           ];
 
           deny = [
             # Secrets
-            "Read(./.env)"
-            "Read(./.env.*)"
-            "Read(./secrets/**)"
-            "Read(**/*.age)"
+            # "//" anchors at the filesystem root, "~/" at the home directory,
+            # anything else at the directory Claude Code was started in
+            "Read(//**/.env)"
+            "Read(//**/.env.*)"
+            "Read(//**/*.age)"
+            "Read(**/secrets/**)"
             "Read(~/.ssh/**)"
             "Read(~/.gnupg/**)"
+            "Read(~/.config/sops/**)"
+            "Read(~/.config/sops-nix/**)"
+            "Read(//run/user/*/secrets.d/**)"
 
             # Destructive Commands
             "Bash(rm -rf:*)"
+            "Bash(rm -fr:*)"
             "Bash(sudo:*)"
 
             # Nix related commands
             "Bash(nix build:*)"
             "Bash(nix-build:*)"
+            "Bash(nixos-rebuild:*)"
+            "Bash(home-manager:*)"
+            "Bash(nix-env:*)"
+            "Bash(nix profile:*)"
 
             # Git e GitHub CLI
             "Bash(git:*)"
             "Bash(gh:*)"
 
-            "Edit(**/.git/**)"
-            "Write(**/.git/**)"
+            # Edit rules also cover Write and NotebookEdit
+            "Edit(//**/.git/**)"
           ];
         };
 
         # Disable telemetry
         env = {
           CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC = "1";
-          DISABLE_AUTOUPDATER = "1";
           DISABLE_TELEMETRY = "1";
           DISABLE_ERROR_REPORTING = "1";
-          DISABLE_BUG_COMMAND = "1";
-          CLAUDE_CODE_DISABLE_FEEDBACK_SURVEY = "1";
-          DO_NOT_TRACK = "1";
-          CLAUDE_CODE_ENABLE_TELEMETRY = "0";
+          DO_NOT_TRACK = "1"; # honored by other CLIs too
         };
 
         hooks = {
@@ -87,7 +92,7 @@ in
               hooks = [
                 {
                   type = "command";
-                  command = "${lib.getExe pkgs.jq} -r '.tool_input.file_path // \"\" | select(endswith(\".nix\"))' | ${lib.getExe' pkgs.findutils "xargs"} -r ${lib.getExe pkgs.nixfmt}";
+                  command = "${lib.getExe pkgs.jq} -r '.tool_input.file_path // \"\" | select(endswith(\".nix\"))' | ${lib.getExe' pkgs.findutils "xargs"} -r -d '\\n' ${lib.getExe pkgs.nixfmt}";
                 }
               ];
             }
@@ -164,6 +169,8 @@ in
           - Evaluation-only commands are fine when needed: `nix eval`,
             `nix flake show`, `nix flake metadata`, `nix-instantiate --parse`.
           - If a build or rebuild is needed, give me the exact command to run.
+          - Flakes only see files known to Git: after creating a new file, ask me
+            to run `git add -N <file>` before evaluating.
 
           ## Missing tools
           - If a command is not available, use a temporary shell:
@@ -182,7 +189,7 @@ in
           # Nix code style
 
           ## Formatting
-          - Format with nixfmt-rfc-style (applied automatically after edits).
+          - Format with nixfmt (applied automatically after edits).
           - One option per line; keep attribute sets sorted logically, not alphabetically.
 
           ## Structure
@@ -253,8 +260,15 @@ in
           ---
           description: Check the NixOS configuration without applying it
           ---
-          Run `nix flake check` and summarize the errors. Do not run builds
-          or nixos-rebuild: only suggest the command for me to run.
+          Run these commands and summarize the errors:
+
+          - `nix flake check --no-build` (NixOS hosts)
+          - `nix eval --raw '.#homeConfigurations."valentino@atlas".activationPackage.drvPath'`
+          - `nix eval --raw '.#homeConfigurations."valentino@kronos".activationPackage.drvPath'`
+
+          The last two are needed because `nix flake check` does not evaluate
+          homeConfigurations. Do not run builds or nixos-rebuild: only suggest
+          the command for me to run.
         '';
       };
 
@@ -275,8 +289,7 @@ in
       mcpServers = {
         nixos = {
           type = "stdio";
-          command = lib.getExe' pkgs.uv "uvx";
-          args = [ "mcp-nixos" ];
+          command = lib.getExe pkgs.mcp-nixos;
         };
       };
     };
