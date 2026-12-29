@@ -76,7 +76,7 @@
       devShells = forAllSystems (system: import ./shell.nix { pkgs = nixpkgs.legacyPackages.${system}; });
 
       nixosConfigurations = {
-        # Thinkpad T14-S GEN2 - Laptop
+        # Thinkpad T14-S GEN1 - Laptop
         kronos = mkSystem {
           hostname = "kronos";
           system = "x86_64-linux";

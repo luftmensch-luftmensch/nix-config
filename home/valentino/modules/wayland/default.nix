@@ -29,6 +29,7 @@ in
       wtype
       swaybg
       cliphist
+      pasystray
     ];
 
     home.sessionVariables = {

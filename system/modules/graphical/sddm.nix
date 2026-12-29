@@ -31,34 +31,31 @@ in
       ]);
 
     # Custom avatar for sddm (Taken from https://github.com/thomX75/nixos-modules/blob/main/SDDM/sddm-avatar.nix)
-    systemd = {
-      services."sddm-avatar" = {
-        description = "Service to copy or update users Avatars at startup.";
-        wantedBy = [ "multi-user.target" ];
-        before = [ "sddm.service" ];
-        script =
-          let
-            source = "${home}/nix-config/assets/avatar.png";
-            dest = "/var/lib/AccountsService/icons/${username}";
-          in
-          ''
-            if [ -f "${source}" ]; then
-              if [ ! -f "${dest}" ] || ! "${pkgs.diffutils}/bin/cmp" -s "${source}" "${dest}"; then
-                  rm -f "${dest}"
-                  cp -L "${source}" "${dest}"
-              fi
+    systemd.services."sddm-avatar" = {
+      description = "Service to copy or update users Avatars at startup.";
+      wantedBy = [ "multi-user.target" ];
+      script =
+        let
+          source = "${home}/nix-config/assets/avatar.png";
+          dest = "/var/lib/AccountsService/icons/${username}";
+        in
+        ''
+          if [ -f "${source}" ]; then
+            if [ ! -f "${dest}" ] || ! "${pkgs.diffutils}/bin/cmp" -s "${source}" "${dest}"; then
+                rm -f "${dest}"
+                cp -L "${source}" "${dest}"
             fi
-          '';
-        serviceConfig = {
-          Type = "simple";
-          User = "root";
-          StandardOutput = "journal+console";
-          StandardError = "journal+console";
-        };
+          fi
+        '';
+      serviceConfig = {
+        Type = "oneshot";
+        User = "root";
+        StandardOutput = "journal+console";
+        StandardError = "journal+console";
       };
-
-      # Ensures SDDM starts after the service.
-      services.sddm.after = [ "sddm-avatar.service" ];
     };
+
+    # Ensures SDDM starts after the service (on NixOS, SDDM runs as display-manager.service).
+    services.display-manager.after = [ "sddm-avatar.service" ];
   };
 }
